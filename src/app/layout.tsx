@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Gwendolyn, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
+import HieuUngLuot from "@/components/HieuUngLuot";
 import Menu from "@/components/Menu";
 
 const playfair = Playfair_Display({
@@ -42,11 +43,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi">
+    <html lang="vi" suppressHydrationWarning>
+      <head>
+        {/* Bật hiệu ứng hiện dần ngay từ đầu (khi trình duyệt chạy được JavaScript) để không bị nháy */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('co-hieu-ung')" }} />
+      </head>
       <body className={`${playfair.variable} ${beVietnam.variable} ${gwendolyn.variable} antialiased`}>
         <Menu />
         {children}
         <Footer />
+        <HieuUngLuot />
       </body>
     </html>
   );

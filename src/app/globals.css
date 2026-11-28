@@ -95,54 +95,267 @@ body {
   color: transparent;
 }
 
-/* Hiệu ứng di chuột: nhẹ, 200ms, không giật */
+/* ================= HIỆU ỨNG =================
+   Rê chuột: 200–250ms, nhẹ. Hiện dần khi lướt: 700ms, trễ 90ms mỗi bậc. */
+
+/* ---- Hiện dần khi lướt tới ---- */
+.co-hieu-ung [data-hien] {
+  opacity: 0;
+  translate: 0 32px;
+  transition:
+    opacity 700ms var(--ease-vao) calc(var(--tre, 0) * 90ms),
+    translate 700ms var(--ease-vao) calc(var(--tre, 0) * 90ms),
+    transform 220ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan),
+    border-color 220ms var(--ease-chuan),
+    background-color 250ms var(--ease-chuan);
+}
+.co-hieu-ung [data-hien].da-hien {
+  opacity: 1;
+  translate: 0 0;
+}
+/* hoa văn dưới tiêu đề mở rộng ra khi hiện */
+.co-hieu-ung [data-hien] .hoa-van {
+  scale: 0.35 1;
+  transition: scale 900ms var(--ease-vao) 250ms;
+}
+.co-hieu-ung [data-hien].da-hien .hoa-van {
+  scale: 1 1;
+}
+
+/* ---- Mở đầu trang ---- */
+@keyframes hien-len {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hien-to {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hien-mo {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes tu-tren {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes keo-cham {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+@keyframes toa-sang {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(239, 199, 103, 0.25));
+  }
+  50% {
+    filter: drop-shadow(0 0 26px rgba(239, 199, 103, 0.55));
+  }
+}
+@keyframes xoay {
+  to {
+    rotate: 360deg;
+  }
+}
+.vao-tu-tren {
+  animation: tu-tren 700ms var(--ease-vao) both;
+}
+.vao-mo {
+  animation: hien-mo 1000ms var(--ease-chuan) both;
+}
+.vao-logo {
+  animation:
+    hien-to 900ms var(--ease-vao) 150ms both,
+    toa-sang 4.5s ease-in-out 1.2s infinite;
+}
+.vao-len {
+  animation: hien-len 900ms var(--ease-vao) both;
+  animation-delay: calc(var(--tre, 0) * 140ms + 250ms);
+}
+.anh-hero {
+  animation: keo-cham 22s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+.trong-dong-xoay {
+  animation: xoay 160s linear infinite;
+}
+
+/* ---- Rê chuột ---- */
 .nut-vien,
 .nut-vang,
 .nut-vang-dac,
 .the-gia-tri,
 .the-am-thanh,
 .the-nhan-vat,
-.moc .dau-moc,
-.nut-tron {
+.the-moc,
+.dau-moc,
+.nhan-thoi,
+.ten-the,
+.so-vang,
+.gach-vang,
+.khung-anh,
+.nut-tron,
+.vong-icon,
+.logo-footer {
   transition:
-    background-color 200ms var(--ease-chuan),
-    border-color 200ms var(--ease-chuan),
-    color 200ms var(--ease-chuan),
-    transform 200ms var(--ease-chuan),
-    box-shadow 200ms var(--ease-chuan);
+    background-color 250ms var(--ease-chuan),
+    border-color 220ms var(--ease-chuan),
+    color 220ms var(--ease-chuan),
+    transform 220ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan),
+    width 300ms var(--ease-chuan),
+    filter 250ms var(--ease-chuan);
 }
-.nut-vien:hover {
-  background-color: rgba(239, 199, 103, 0.12);
-  border-color: #efc767;
+.khung-anh img,
+.icon-play,
+.icon-sang img {
+  transition:
+    transform 400ms var(--ease-chuan),
+    filter 250ms var(--ease-chuan);
 }
+.the-nhan-vat:hover .khung-anh img,
+.the-anh:hover .khung-anh img,
+.anh-gioi-thieu:hover img {
+  transform: scale(1.06);
+}
+
+/* Nút */
+.nut-vien:hover,
 .nut-vang:hover {
   background-color: rgba(239, 199, 103, 0.12);
+  border-color: #efc767;
+  box-shadow: 0 0 22px rgba(239, 199, 103, 0.35);
 }
 .nut-vang-dac:hover {
   background-color: #f4d895;
+  box-shadow: 0 0 28px rgba(239, 199, 103, 0.55);
 }
-.the-gia-tri:hover,
-.the-am-thanh:hover {
-  border-color: rgba(239, 199, 103, 0.85);
-  transform: translateY(-3px);
-}
-.the-nhan-vat:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(26, 0, 0, 0.45);
-}
-.khung-anh img {
-  transition: transform 400ms var(--ease-chuan);
-}
-.the-nhan-vat:hover .khung-anh img,
-.the-anh:hover .khung-anh img {
-  transform: scale(1.04);
+
+/* Mốc lịch sử: hiện thẻ viền vàng phát sáng phía sau */
+.moc:hover .the-moc {
+  background: linear-gradient(180deg, rgba(120, 13, 7, 0.75) 0%, rgba(58, 5, 2, 0.9) 100%);
+  border-color: rgba(239, 199, 103, 0.75);
+  box-shadow:
+    0 0 40px rgba(239, 199, 103, 0.32),
+    inset 0 0 24px rgba(239, 199, 103, 0.06);
 }
 .moc:hover .dau-moc {
-  background-color: #efc767;
-  color: #780d07;
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 5px rgba(239, 199, 103, 0.16),
+    0 0 30px rgba(239, 199, 103, 0.6);
+}
+.moc:hover .nhan-thoi {
+  background-color: #e8432c;
+}
+.moc:hover .ten-the,
+.the-gia-tri:hover .ten-the,
+.the-nhan-vat:hover .ten-the,
+.the-anh:hover .ten-the,
+.the-am-thanh:hover .ten-the {
+  color: #efc767;
+}
+
+/* Thẻ giá trị */
+.the-gia-tri:hover {
+  background-color: rgba(143, 20, 9, 0.85);
+  border-color: #efc767;
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.35),
+    0 0 50px rgba(239, 199, 103, 0.42),
+    0 20px 40px rgba(26, 0, 0, 0.45);
+}
+.the-gia-tri:hover .so-vang {
+  filter: drop-shadow(0 0 12px rgba(239, 199, 103, 0.65));
+}
+.the-gia-tri:hover .gach-vang {
+  width: 72px;
+}
+
+/* Thẻ nhân vật */
+.the-nhan-vat:hover {
+  border-color: #efc767;
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.45),
+    0 0 52px rgba(239, 199, 103, 0.45),
+    0 22px 40px rgba(26, 0, 0, 0.5);
+}
+
+/* Thẻ ảnh (trang phục, tác phẩm) */
+.the-anh:hover .khung-anh,
+.anh-gioi-thieu:hover {
+  border-color: #efc767;
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.45),
+    0 0 50px rgba(239, 199, 103, 0.45),
+    0 20px 40px rgba(26, 0, 0, 0.45);
+}
+.the-anh:hover .khung-anh {
+  transform: translateY(-6px);
+}
+
+/* Thẻ âm thanh + biểu tượng phát */
+.the-am-thanh:hover {
+  background-color: rgba(90, 9, 4, 0.75);
+  border-color: #efc767;
+  transform: translateX(6px);
+  box-shadow: 0 0 30px rgba(239, 199, 103, 0.28);
+}
+.the-am-thanh:hover .icon-play {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 12px rgba(239, 199, 103, 0.85));
+}
+
+/* Biểu tượng tròn (chân trang, menu) */
+.icon-sang:hover img {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 14px rgba(239, 199, 103, 0.8));
 }
 .nut-tron:hover {
-  box-shadow: 0 0 0 3px rgba(239, 199, 103, 0.35);
+  box-shadow: 0 0 20px rgba(239, 199, 103, 0.6);
+  background-color: rgba(239, 199, 103, 0.12);
+}
+.the-so:hover .vong-icon {
+  background-color: rgba(239, 199, 103, 0.22);
+  box-shadow: 0 0 18px rgba(239, 199, 103, 0.55);
+}
+.logo-footer:hover {
+  box-shadow: 0 0 34px rgba(239, 199, 103, 0.45);
+}
+.con-so span:first-child {
+  transition: filter 250ms var(--ease-chuan);
+}
+.con-so:hover span:first-child {
+  filter: drop-shadow(0 0 12px rgba(239, 199, 103, 0.7));
 }
 
 a:focus-visible,
@@ -160,5 +373,10 @@ button:focus-visible {
   *::after {
     transition-duration: 1ms !important;
     animation-duration: 1ms !important;
+  }
+  .anh-hero,
+  .trong-dong-xoay,
+  .vao-logo {
+    animation: none !important;
   }
 }

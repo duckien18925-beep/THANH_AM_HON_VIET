@@ -91,7 +91,7 @@ function BangSo({ loai, path, onChon }: { loai: "kham-pha" | "the-gioi"; path: s
               }}
               aria-current={o ? "page" : undefined}
             >
-              <span className="flex size-[48px] shrink-0 items-center justify-center rounded-[24px] border border-[rgba(239,199,103,0.55)] bg-[rgba(239,199,103,0.1)]">
+              <span className="vong-icon flex size-[48px] shrink-0 items-center justify-center rounded-[24px] border border-[rgba(239,199,103,0.55)] bg-[rgba(239,199,103,0.1)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={t.icon} alt="" width={24} height={24} className="size-[24px]" />
               </span>
@@ -147,24 +147,24 @@ export default function Menu() {
 
   return (
     <header className="sticky top-0 z-50 h-[72px] xl:h-[calc(117px*var(--ti-le))]">
-      {/* ===== Máy tính: đúng khung Figma 1440 × 117 ===== */}
+      {/* ===== Máy tính: khung Figma 1440 × 117, trải tràn hết bề ngang màn hình ===== */}
       <div className="hidden h-full overflow-x-clip xl:block">
         <div
           ref={thanhRef}
-          className="thanh-menu relative left-1/2 h-[117px] w-[1440px]"
+          className="thanh-menu vao-tu-tren relative left-1/2 h-[117px] w-[max(1440px,100%)]"
           onMouseLeave={() => setMo(null)}
         >
+          {/* Nền thanh ghép 4 mảnh xuất từ Figma: dải nền lặp ngang + đầu trái + khung giữa + đầu phải */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[127.5px] bg-[url(/menu/nen.png)] bg-[length:2px_127.5px] bg-repeat-x" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/menu/nen-thanh.png"
-            alt=""
-            width={1448}
-            height={127.5}
-            className="pointer-events-none absolute left-[-4px] top-0 h-[127.5px] w-[1448px] max-w-none select-none"
-          />
-          <Link href="/" aria-label="Thanh Âm Hồn Việt – về Sảnh chính" className="absolute left-[80px] top-[12px] h-[94px] w-[260px] rounded-full" />
+          <img src="/menu/trai.png" alt="" aria-hidden className="pointer-events-none absolute left-[-4px] top-0 h-[127.5px] w-[364px] max-w-none select-none" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/menu/giua.png" alt="" aria-hidden className="pointer-events-none absolute left-[calc(50%-360px)] top-0 h-[127.5px] w-[910px] max-w-none select-none" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/menu/phai.png" alt="" aria-hidden className="pointer-events-none absolute right-[-4px] top-0 h-[127.5px] w-[174px] max-w-none select-none" />
+          <Link href="/" aria-label="Thanh Âm Hồn Việt – về Sảnh chính" className="logo-menu absolute left-[80px] top-[12px] h-[94px] w-[260px] rounded-full" />
 
-          <nav aria-label="Điều hướng chính" className="absolute left-[401px] top-[25px] flex h-[64px] w-[834px]">
+          <nav aria-label="Điều hướng chính" className="absolute left-[calc(50%-319px)] top-[25px] flex h-[64px] w-[834px]">
             {MUC.map((m) => {
               const dang = dangO(path, m);
               const dangMo = m.bang !== undefined && mo === m.bang;
@@ -211,9 +211,8 @@ export default function Menu() {
             })}
           </nav>
 
-          <button type="button" aria-label="Tìm kiếm" className="absolute left-[1305px] top-[40px] size-[36px] rounded-full" />
-          <button type="button" aria-label="Ngôn ngữ" className="absolute left-[1358px] top-[40px] size-[36px] rounded-full" />
-          <span className="absolute left-[1348px] top-[74px] h-[21px] w-[60px]" aria-hidden />
+          <button type="button" aria-label="Tìm kiếm" className="nut-tron absolute right-[99px] top-[40px] size-[36px] rounded-full" />
+          <button type="button" aria-label="Ngôn ngữ" className="nut-tron absolute right-[46px] top-[40px] size-[36px] rounded-full" />
         </div>
       </div>
 

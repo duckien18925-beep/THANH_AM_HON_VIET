@@ -11,7 +11,7 @@ export default function TieuDeMuc({
   id?: string;
 }) {
   return (
-    <div className="flex flex-col items-center gap-[14px] text-center">
+    <div data-hien className="flex flex-col items-center gap-[14px] text-center">
       {dongNho && (
         <p className="text-[13px] font-semibold leading-[normal] tracking-[3.36px] text-vang lg:text-[14px]">{dongNho}</p>
       )}
@@ -24,7 +24,7 @@ export default function TieuDeMuc({
         {tieuDe}
       </h2>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/sanh/hoa-van.svg" alt="" width={180} height={16} className="h-[16px] w-[180px]" />
+      <img src="/sanh/hoa-van.svg" alt="" width={180} height={16} className="hoa-van h-[16px] w-[180px]" />
     </div>
   );
 }
