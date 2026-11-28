@@ -83,7 +83,8 @@ export default function HieuUngLuot() {
         const r = el.getBoundingClientRect();
         if (r.bottom < -200 || r.top > h + 200) return;
         const k = parseFloat(el.dataset.thiSai || "0.15");
-        const lech = (r.top + r.height / 2 - h / 2) * k;
+        const gioiHan = r.height * 0.07; // không trôi quá 7% chiều cao, để không lộ mép ảnh
+        const lech = Math.max(-gioiHan, Math.min(gioiHan, (r.top + r.height / 2 - h / 2) * k));
         el.style.translate = `0 ${(-lech).toFixed(1)}px`;
       });
     };

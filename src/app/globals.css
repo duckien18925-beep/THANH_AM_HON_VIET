@@ -817,6 +817,107 @@ body {
   letter-spacing: 0.04em;
 }
 
+/* ---- Trang Lịch sử: bánh xe ---- */
+.banh-xe {
+  transition: rotate 1000ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.o-anh img {
+  transition:
+    filter 600ms var(--ease-chuan),
+    scale 400ms var(--ease-chuan);
+  filter: brightness(0.5) saturate(0.75);
+}
+.o-anh.dang-chon img {
+  filter: none;
+}
+.o-anh:hover img {
+  filter: brightness(0.9);
+}
+.o-anh:focus-visible {
+  outline: none;
+}
+.o-anh:focus-visible img {
+  filter: drop-shadow(0 0 10px rgba(239, 199, 103, 0.9));
+}
+.dia-giua {
+  box-shadow:
+    0 0 0 6px rgba(43, 4, 2, 0.6),
+    0 0 60px rgba(239, 199, 103, 0.18);
+}
+.quat-dia {
+  animation: toa-sang 4.5s ease-in-out infinite;
+}
+.doi-chang {
+  animation: doi-chang 600ms var(--ease-vao) both;
+}
+.doi-chang .moc-ls {
+  animation: doi-chang 600ms var(--ease-vao) both;
+  animation-delay: calc(150ms + var(--tre, 0) * 90ms);
+}
+@keyframes doi-chang {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.nut-chang {
+  transition:
+    box-shadow 220ms var(--ease-chuan),
+    background-color 220ms var(--ease-chuan),
+    scale 220ms var(--ease-chuan);
+}
+.nut-chang:hover {
+  scale: 1.08;
+  background-color: rgba(239, 199, 103, 0.14);
+  box-shadow: 0 0 22px rgba(239, 199, 103, 0.55);
+}
+.nut-chang-tiep:hover {
+  box-shadow: 0 0 26px rgba(255, 240, 191, 0.7);
+}
+.mui-ten-chang {
+  animation: nhich 1.6s ease-in-out infinite;
+}
+@keyframes nhich {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: -5px 0;
+  }
+}
+.an-chang {
+  box-shadow: 0 0 0 6px rgba(211, 40, 60, 0.08);
+}
+.the-dan {
+  transition:
+    border-color 220ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan),
+    transform 250ms var(--ease-chuan),
+    background-color 250ms var(--ease-chuan);
+}
+.the-dan:hover {
+  transform: translateY(-6px);
+  border-color: #efc767;
+  background-color: rgba(43, 4, 2, 0.6);
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.35),
+    0 0 46px rgba(239, 199, 103, 0.3);
+}
+.the-dan .mui-ten-dan {
+  transition: translate 250ms var(--ease-chuan);
+}
+.the-dan:hover .mui-ten-dan {
+  translate: 6px 0;
+}
+.the-dan:hover .ten-the {
+  color: #efc767;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid #efc767;
