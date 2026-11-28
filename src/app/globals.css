@@ -918,6 +918,57 @@ body {
   color: #efc767;
 }
 
+/* ---- Trang Văn hoá ---- */
+.muc-gia-tri {
+  transition:
+    background-color 250ms var(--ease-chuan),
+    border-color 250ms var(--ease-chuan),
+    box-shadow 300ms var(--ease-chuan),
+    transform 250ms var(--ease-chuan);
+  cursor: pointer;
+}
+.muc-gia-tri:hover {
+  border-color: rgba(239, 199, 103, 0.7);
+}
+.muc-gia-tri.dang-chon {
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.35),
+    0 0 32px rgba(239, 199, 103, 0.3);
+}
+.bang-gia-tri {
+  box-shadow: 0 0 46px rgba(239, 199, 103, 0.14);
+}
+.anh-gia-tri {
+  opacity: 0;
+  scale: 1.06;
+  transition:
+    opacity 600ms var(--ease-chuan),
+    scale 1200ms var(--ease-chuan);
+}
+.anh-gia-tri.dang-hien {
+  opacity: 1;
+  scale: 1;
+}
+.the-noi-bat {
+  transition:
+    border-color 220ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan),
+    transform 250ms var(--ease-chuan),
+    background-color 250ms var(--ease-chuan);
+}
+.the-noi-bat:hover {
+  transform: translateY(-6px);
+  border-color: #efc767;
+  background-color: rgba(43, 4, 2, 0.6);
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.35),
+    0 0 46px rgba(239, 199, 103, 0.3);
+}
+.the-noi-bat:hover .icon-son-mai {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 12px rgba(239, 199, 103, 0.85));
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid #efc767;
