@@ -358,6 +358,100 @@ body {
   filter: drop-shadow(0 0 12px rgba(239, 199, 103, 0.7));
 }
 
+/* ---- Trang Giới thiệu ---- */
+.nut-dat-vang,
+.khung-tranh,
+.khung-san-dinh,
+.the-giay,
+.the-son-mai,
+.vong-icon-giay,
+.icon-son-mai,
+.anh-dai-dien,
+.so-mo,
+.chang,
+.con-so-gt .so,
+.lien-ket-gach .gach,
+.lien-ket-the {
+  transition:
+    background-color 250ms var(--ease-chuan),
+    border-color 220ms var(--ease-chuan),
+    color 220ms var(--ease-chuan),
+    transform 250ms var(--ease-chuan),
+    box-shadow 300ms var(--ease-chuan),
+    filter 250ms var(--ease-chuan),
+    scale 250ms var(--ease-chuan);
+}
+.nut-dat-vang:hover {
+  box-shadow: 0 0 30px rgba(239, 199, 103, 0.55);
+  filter: brightness(1.06);
+}
+.lien-ket-gach .gach {
+  transform-origin: left;
+}
+.lien-ket-gach:hover .gach {
+  transform: scaleX(1.12);
+  background-color: #efc767;
+}
+.khung-tranh:hover,
+.khung-san-dinh:hover {
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.5),
+    0 0 50px rgba(239, 199, 103, 0.4),
+    0 30px 60px rgba(0, 0, 0, 0.35);
+}
+.khung-tranh:hover .khung-anh img,
+.khung-san-dinh:hover .khung-anh img {
+  transform: scale(1.04);
+}
+.the-giay:hover {
+  transform: translateY(-6px);
+  background-color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(167, 18, 10, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(217, 174, 90, 0.6),
+    0 0 36px rgba(233, 173, 73, 0.45),
+    0 18px 36px rgba(90, 9, 4, 0.18);
+}
+.the-giay:hover .vong-icon-giay {
+  transform: scale(1.08);
+  box-shadow: 0 0 22px rgba(233, 173, 73, 0.75);
+}
+.the-giay:hover .so-mo {
+  color: rgba(167, 18, 10, 0.22);
+}
+.the-giay:hover .lien-ket-the {
+  transform: translateX(4px);
+}
+.the-son-mai:hover {
+  transform: translateY(-6px);
+  border-color: #efc767;
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.4),
+    0 0 50px rgba(239, 199, 103, 0.35),
+    0 22px 44px rgba(0, 0, 0, 0.45);
+}
+.the-son-mai:hover .icon-son-mai {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 12px rgba(239, 199, 103, 0.85));
+}
+.the-son-mai:hover .ten-the,
+.thanh-vien:hover .ten-the {
+  color: #efc767;
+}
+.con-so-gt:hover .so {
+  filter: drop-shadow(0 0 14px rgba(239, 199, 103, 0.75));
+  transform: scale(1.06);
+}
+.thanh-vien:hover .anh-dai-dien {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow:
+    0 0 0 6px rgba(240, 199, 102, 0.3),
+    0 0 36px rgba(239, 199, 103, 0.65);
+}
+.chang:hover {
+  border-color: rgba(233, 173, 73, 0.7);
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid #efc767;

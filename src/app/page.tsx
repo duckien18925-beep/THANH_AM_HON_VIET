@@ -118,12 +118,12 @@ export default function Sanh() {
       {/* ================= HERO ================= */}
       <section className="relative -mt-[23px] h-[600px] lg:h-[777px]" aria-labelledby="tieu-de-sanh">
         {/* Khung sân khấu: ảnh + lớp phủ */}
-        <div className="vao-mo absolute left-1/2 top-0 h-[540px] w-[min(1189px,calc(100%-32px))] -translate-x-1/2 overflow-hidden rounded-b-[20px] bg-[rgba(72,8,4,0.7)] shadow-[0px_4px_50.9px_21px_rgba(0,0,0,0.2)] lg:h-[709px]">
+        <div className="vao-mo absolute inset-x-0 top-0 h-[540px] overflow-hidden rounded-b-[20px] bg-[rgba(72,8,4,0.7)] shadow-[0px_4px_50.9px_21px_rgba(0,0,0,0.2)] lg:h-[709px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/sanh/hero-anh.png"
             alt="Một cảnh diễn Chèo trên sân khấu"
-            className="anh-hero absolute inset-0 size-full max-w-none object-cover lg:inset-auto lg:left-1/2 lg:top-[-1.35px] lg:h-[711.75px] lg:w-[1407.25px] lg:-translate-x-1/2"
+            className="anh-hero absolute inset-0 size-full max-w-none object-cover"
           />
         </div>
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[553px] rounded-b-[20px] bg-[rgba(72,8,4,0.7)] lg:h-[722.5px]" />
