@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Bảng màu lấy từ Figma (trang Site map) và sổ tay thiết kế:
+   nền 4 bậc Đêm / Trầm / Son / Giấy, chữ kem, điểm nhấn vàng. */
+:root {
+  --dem: #2b0402;
+  --tram: #4a0603;
+  --son: #780d07;
+  --giay: #f1e4c6;
+  --vang: #efc767;
+  --vang-nhan: #e8c66d;
+  --kem: #f7f2e8;
+  --nhat: #fff0bf;
+  --do: #a7120a;
+  --chu: #3a0502;
+  --dat-vang: linear-gradient(90deg, #b78c41 0%, #fff0a7 50%, #e9ad49 100%);
+  --kem-vang: linear-gradient(180deg, #faeed1, #f4d895);
+  --ease-chuan: cubic-bezier(0.2, 0, 0, 1);
+  --ease-vao: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+@theme inline {
+  --color-dem: var(--dem);
+  --color-tram: var(--tram);
+  --color-son: var(--son);
+  --color-giay: var(--giay);
+  --color-vang: var(--vang);
+  --color-kem: var(--kem);
+  --color-nhat: var(--nhat);
+  --color-do: var(--do);
+  --color-chu: var(--chu);
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-thu-phap: var(--font-gwendolyn), var(--font-playfair), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--son);
+  color: var(--kem);
+  font-family: var(--font-be-vietnam), system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}
