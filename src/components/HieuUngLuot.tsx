@@ -57,7 +57,13 @@ export default function HieuUngLuot() {
                 const tre = parseFloat(getComputedStyle(root).getPropertyValue("--mo")) || 0;
                 window.setTimeout(() => demSo(el), tre * 1000 + 150);
               }
-            } else el.classList.add("da-hien");
+            } else {
+              el.classList.add("da-hien");
+              if (el.dataset.hien === "man") {
+                const tre = parseFloat(getComputedStyle(root).getPropertyValue("--mo")) || 0;
+                window.setTimeout(() => el.classList.add("xong"), tre * 1000 + 1800);
+              }
+            }
             io!.unobserve(el);
           });
         },

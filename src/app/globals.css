@@ -125,31 +125,42 @@ body {
   scale: 0.9;
   filter: blur(6px);
 }
-/* màn vén: ảnh lộ dần từ trên xuống, ảnh bên trong thu nhỏ về đúng cỡ */
+/* màn vén: khung ảnh bên trong lộ dần từ trên xuống, ảnh thu nhỏ về đúng cỡ.
+   (Chỉ cắt khung ảnh bên trong – không cắt phần tử được theo dõi, để trình duyệt vẫn nhận ra khi nó lướt tới
+   và không cắt mất viền, bóng sáng của thẻ.) */
 .co-hieu-ung [data-hien="man"] {
   translate: 0 16px;
-  clip-path: inset(0 0 100% 0 round 16px);
+}
+.co-hieu-ung [data-hien="man"] .khung-anh {
+  clip-path: inset(0 0 100% 0 round 14px);
+  transition:
+    clip-path 1100ms var(--ease-chuan) calc(var(--mo, 0s) + var(--tre, 0) * 110ms),
+    border-color 220ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan),
+    transform 250ms var(--ease-chuan);
 }
 .co-hieu-ung [data-hien="man"] .khung-anh img {
   scale: 1.18;
-  transition: scale 1400ms var(--ease-chuan) calc(var(--mo, 0s) + var(--tre, 0) * 110ms);
+  transition:
+    scale 1400ms var(--ease-chuan) calc(var(--mo, 0s) + var(--tre, 0) * 110ms),
+    transform 400ms var(--ease-chuan);
 }
 .co-hieu-ung [data-hien].da-hien {
   opacity: 1;
   translate: 0 0;
   scale: 1;
   filter: none;
-  clip-path: inset(0 0 0 0 round 0);
 }
-.co-hieu-ung [data-hien="man"].khung-anh img {
-  scale: 1.18;
-  transition: scale 1400ms var(--ease-chuan) var(--mo, 0s);
+/* xong hiệu ứng thì bỏ hẳn phần cắt để bóng vàng toả ra ngoài được */
+.co-hieu-ung [data-hien="man"].da-hien .khung-anh {
+  clip-path: inset(-60px -60px -60px -60px round 14px);
 }
-.co-hieu-ung [data-hien].da-hien .khung-anh img,
-.co-hieu-ung [data-hien].da-hien.khung-anh img {
+.co-hieu-ung [data-hien="man"].xong .khung-anh {
+  clip-path: none;
+}
+.co-hieu-ung [data-hien].da-hien .khung-anh img {
   scale: 1;
-}
-/* hoa văn dưới tiêu đề mở rộng ra khi hiện */
+}/* hoa văn dưới tiêu đề mở rộng ra khi hiện */
 .co-hieu-ung [data-hien] .hoa-van {
   scale: 0.3 1;
   opacity: 0;
@@ -169,6 +180,9 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* chừa chỗ cho dấu tiếng Việt (Ẩ, Ể, Ụ…) để không bị cắt khi tô chữ bằng nền */
+  padding-block: 0.16em;
+  margin-block: -0.16em;
 }
 .da-hien .chu-anh-kim {
   animation: vet-sang 1.8s var(--ease-chuan) calc(var(--mo, 0s) + 500ms) both;
@@ -531,31 +545,98 @@ body {
 .co-man-chieu body {
   overflow: hidden;
 }
+/* tấm chiếu: --b = bề rộng viền đỏ */
+.man-chieu {
+  --b: clamp(34px, 7.5vmin, 86px);
+}
 .mat-coi {
-  background-color: #e8cf98;
+  background-color: #e8d2a3;
   background-image:
-    linear-gradient(90deg, rgba(122, 78, 28, 0.22) 0 1px, transparent 1px),
-    repeating-linear-gradient(0deg, rgba(255, 248, 220, 0.35) 0 2px, rgba(176, 124, 52, 0.18) 2px 4px, transparent 4px 7px),
-    radial-gradient(120% 90% at 50% 45%, rgba(255, 244, 210, 0.55) 0%, rgba(214, 170, 96, 0.25) 60%, rgba(140, 90, 30, 0.35) 100%);
-  background-size: 7px 100%, 100% 7px, 100% 100%;
+    radial-gradient(110% 90% at 50% 45%, rgba(255, 246, 220, 0.55) 0%, rgba(214, 172, 100, 0.12) 60%, rgba(150, 100, 35, 0.3) 100%),
+    linear-gradient(90deg, rgba(140, 95, 35, 0.16) 0 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 22px 100%;
 }
-/* dải hoa văn đỏ trên chiếu hoa: hai viền đỏ kẹp một hàng hình thoi vàng */
-.dai-chieu {
-  height: 46px;
-  background:
-    linear-gradient(#a7120a, #a7120a) top / 100% 7px no-repeat,
-    linear-gradient(#a7120a, #a7120a) bottom / 100% 7px no-repeat,
-    linear-gradient(45deg, transparent 38%, #c9861f 38% 62%, transparent 62%) 0 50% / 32px 32px repeat-x,
-    linear-gradient(-45deg, transparent 38%, #c9861f 38% 62%, transparent 62%) 0 50% / 32px 32px repeat-x,
-    linear-gradient(#8c1007, #8c1007) center / 100% 32px no-repeat;
-  box-shadow: 0 1px 0 rgba(255, 240, 200, 0.4);
+.vien-chieu {
+  border: var(--b) solid transparent;
+  border-image: linear-gradient(180deg, #cc1b2f 0%, #c3172b 55%, #a40f20 100%) 1;
+  box-shadow: inset 0 0 18px rgba(90, 0, 10, 0.35);
 }
-.mep-chieu {
-  width: 14px;
-  background: repeating-linear-gradient(0deg, #7a0d07 0 6px, #a7120a 6px 12px);
-  box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.25);
+/* sợi cói ngang phủ khắp chiếu (cả phần viền đỏ) */
+.chieu-mat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 250, 232, 0.22) 0 2px, rgba(90, 50, 10, 0.12) 2px 3px, transparent 3px 5px);
 }
-.chieu-mat {
+.chi-kem {
+  inset: calc(var(--b) * 0.48);
+  border: 3px solid #f3e2b8;
+}
+.chi-do {
+  inset: calc(var(--b) + 12px);
+  border: 2px solid rgba(195, 23, 43, 0.75);
+}
+.hoa-van-vien {
+  --kt: calc(var(--b) * 0.55);
+  background-repeat: repeat-x;
+  background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 40'%3E%3Cg fill='%23f3e2b8'%3E%3Crect x='70' y='17' width='40' height='6'/%3E%3Crect x='86' y='4' width='8' height='32'/%3E%3Crect x='74' y='6' width='8' height='8'/%3E%3Crect x='98' y='6' width='8' height='8'/%3E%3Crect x='74' y='26' width='8' height='8'/%3E%3Crect x='98' y='26' width='8' height='8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: calc(var(--kt) * 4.5) var(--kt);
+}
+.hoa-van-vien.tren,
+.hoa-van-vien.duoi {
+  left: calc(var(--b) * 1.6);
+  right: calc(var(--b) * 1.6);
+  height: var(--kt);
+}
+.hoa-van-vien.tren {
+  top: calc(var(--b) * 0.48 + 1.5px - var(--kt) / 2);
+}
+.hoa-van-vien.duoi {
+  bottom: calc(var(--b) * 0.48 + 1.5px - var(--kt) / 2);
+}
+.hoa-van-vien.trai,
+.hoa-van-vien.phai {
+  top: calc(var(--b) * 1.6);
+  bottom: calc(var(--b) * 1.6);
+  width: var(--kt);
+  background-repeat: repeat-y;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 180'%3E%3Cg fill='%23f3e2b8'%3E%3Crect y='70' x='17' height='40' width='6'/%3E%3Crect y='86' x='4' height='8' width='32'/%3E%3Crect y='74' x='6' height='8' width='8'/%3E%3Crect y='98' x='6' height='8' width='8'/%3E%3Crect y='74' x='26' height='8' width='8'/%3E%3Crect y='98' x='26' height='8' width='8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: var(--kt) calc(var(--kt) * 4.5);
+}
+.hoa-van-vien.trai {
+  left: calc(var(--b) * 0.48 + 1.5px - var(--kt) / 2);
+}
+.hoa-van-vien.phai {
+  right: calc(var(--b) * 0.48 + 1.5px - var(--kt) / 2);
+}
+.goc-chieu {
+  width: calc(var(--b) * 1.5);
+  height: calc(var(--b) * 1.5);
+}
+.goc-chieu.g-tl {
+  top: calc(var(--b) + 30px);
+  left: calc(var(--b) + 30px);
+}
+.goc-chieu.g-tr {
+  top: calc(var(--b) + 30px);
+  right: calc(var(--b) + 30px);
+  scale: -1 1;
+}
+.goc-chieu.g-bl {
+  bottom: calc(var(--b) + 30px);
+  left: calc(var(--b) + 30px);
+  scale: 1 -1;
+}
+.goc-chieu.g-br {
+  bottom: calc(var(--b) + 30px);
+  right: calc(var(--b) + 30px);
+  scale: -1 -1;
+}
+.noi-dung-chieu {
+  z-index: 1;
+}.chieu-mat {
   clip-path: inset(0 0 0 0);
   animation: cuon-mat 1500ms cubic-bezier(0.65, 0, 0.35, 1) 1100ms forwards;
 }

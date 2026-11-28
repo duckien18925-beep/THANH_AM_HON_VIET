@@ -184,9 +184,11 @@ export default function Sanh() {
         </div>
 
         <div className="khung mt-[24px] flex flex-col gap-[32px] lg:mt-[16px] lg:flex-row lg:gap-[58px] lg:pl-[6px]">
-          <div data-hien="man" className="anh-gioi-thieu khung-anh relative aspect-[620/489] w-full shrink-0 overflow-hidden rounded-[16px] border-2 border-[rgba(239,199,103,0.7)] shadow-[0px_20px_40px_rgba(26,0,0,0.45)] lg:h-[489px] lg:w-[620px]">
+          <div data-hien="man" className="w-full shrink-0 lg:w-[620px]">
+          <div className="anh-gioi-thieu khung-anh relative aspect-[620/489] w-full shrink-0 overflow-hidden rounded-[16px] border-2 border-[rgba(239,199,103,0.7)] shadow-[0px_20px_40px_rgba(26,0,0,0.45)] lg:h-[489px] lg:w-[620px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/sanh/anh-san-khau.png" alt="Nghệ nhân Chèo trong vai diễn, khăn đỏ, vác đòn gánh" className="absolute inset-0 size-full object-cover" />
+          </div>
           </div>
           <div className="flex min-w-0 flex-col gap-[28px] lg:w-[596px] lg:pt-[30px]">
             <div data-hien style={{ ["--tre" as string]: 1 }} className="text-[16px] leading-[1.65] text-[rgba(240,231,216,0.92)] lg:text-[18px]">
