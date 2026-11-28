@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BuiVang from "@/components/BuiVang";
 import BaChang from "@/components/gioi-thieu/BaChang";
 
 /* Trang GIỚI THIỆU – dựng theo Figma (khung 3061:61365 "GIỚI THIỆU • Bản cải tiến", rộng 1440). */
@@ -68,7 +69,8 @@ export default function GioiThieu() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/gioi-thieu/trong-dong-do.png" alt="" aria-hidden className="trong-dong-xoay pointer-events-none absolute left-[-170px] top-[-150px] size-[717px] max-w-none opacity-[0.45]" />
+        <img src="/gioi-thieu/trong-dong-do.png" alt="" aria-hidden data-thi-sai="-0.15" className="trong-dong-xoay pointer-events-none absolute left-[-170px] top-[-150px] size-[717px] max-w-none opacity-[0.45]" />
+        <BuiVang />
         <div className="khung relative flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex flex-col items-start lg:w-[690px]">
             <nav aria-label="Đường dẫn" className="vao-len flex items-center gap-[12px] text-[13px] font-semibold leading-[normal] tracking-[1.56px]">
@@ -132,7 +134,7 @@ export default function GioiThieu() {
       {/* ================= CÂU CHUYỆN HÌNH THÀNH ================= */}
       <section id="cau-chuyen" className="scroll-mt-[120px] bg-tram pb-[40px] pt-[40px] lg:pb-0">
         <div className="khung flex flex-col gap-10 lg:flex-row lg:gap-[64px]">
-          <div className="flex flex-col items-start gap-[22px] pt-[24px] lg:w-[460px] lg:shrink-0" data-hien>
+          <div className="flex flex-col items-start gap-[22px] pt-[24px] lg:w-[460px] lg:shrink-0" data-hien="trai">
             <DongNho>CÂU CHUYỆN HÌNH THÀNH</DongNho>
             <p className="font-serif text-[34px] font-medium italic leading-[1.3] text-nhat lg:text-[42px]">
               “Có những giá trị văn hoá không mất đi, chỉ dần trở nên xa lạ.”
@@ -155,7 +157,7 @@ export default function GioiThieu() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/gioi-thieu/mep-giay-tren.svg" alt="" aria-hidden className="pointer-events-none absolute left-0 top-[54.49%] h-[30px] w-full -translate-y-[28px]" />
         <figure
-          data-hien
+          data-hien="man"
           className="khung khung-san-dinh relative rounded-[24px] p-[12px] shadow-[0px_30px_60px_rgba(0,0,0,0.35)]"
           style={{ background: "linear-gradient(90deg, #b78c41 0%, #fff0a7 50%, #e9ad49 100%)" }}
         >
@@ -190,7 +192,7 @@ export default function GioiThieu() {
           </div>
           <div className="grid gap-[24px] md:grid-cols-3">
             {TU_KINH.map((t, i) => (
-              <div key={t.so} data-hien style={{ ["--tre" as string]: i }}>
+              <div key={t.so} data-hien="to" style={{ ["--tre" as string]: i }}>
                 <Link
                   href={t.href}
                   className="the-giay flex h-full flex-col gap-[12px] rounded-[18px] border border-[rgba(167,18,10,0.25)] bg-[rgba(255,255,255,0.55)] px-[26px] pb-[24px] pt-[28px]"
@@ -224,7 +226,7 @@ export default function GioiThieu() {
         style={{ background: "linear-gradient(180deg, rgba(74,6,3,0) 82%, #4a0603 100%), #780d07" }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/gioi-thieu/trong-dong-do.png" alt="" aria-hidden className="trong-dong-xoay pointer-events-none absolute left-[calc(50%+260px)] top-[40px] size-[717px] max-w-none opacity-[0.5]" />
+        <img src="/gioi-thieu/trong-dong-do.png" alt="" aria-hidden data-thi-sai="0.15" className="trong-dong-xoay pointer-events-none absolute left-[calc(50%+260px)] top-[40px] size-[717px] max-w-none opacity-[0.5]" />
         <div className="khung relative flex flex-col items-center gap-[44px]">
           <div className="flex flex-col items-center gap-[44px]" data-hien>
             <DongNho>MỤC TIÊU</DongNho>
@@ -238,7 +240,7 @@ export default function GioiThieu() {
               ["Đến gần người trẻ hơn", "Đưa Chèo đến gần công chúng, đặc biệt là thế hệ trẻ, bằng cách tiếp cận trực quan, sinh động và hợp với thói quen xem nội dung trên môi trường số."],
               ["Giữ gốc, mở đường", "Gìn giữ giá trị truyền thống, thu hẹp khoảng cách giữa Chèo và công chúng hôm nay, để câu chuyện và nhân vật của Chèo tiếp tục được khám phá, lan toả."],
             ].map(([ten, moTa], i) => (
-              <div key={ten} className="flex flex-col gap-[10px]" data-hien style={{ ["--tre" as string]: i }}>
+              <div key={ten} className="flex flex-col gap-[10px]" data-hien={i === 0 ? "trai" : "phai"} style={{ ["--tre" as string]: i }}>
                 <h3 className="font-serif text-[24px] font-bold leading-[normal] text-vang">{ten}</h3>
                 <p className="text-[16px] leading-[1.7] text-kem">{moTa}</p>
               </div>
@@ -256,7 +258,7 @@ export default function GioiThieu() {
           </div>
           <div className="grid w-full gap-[24px] md:grid-cols-3">
             {BA_VIEC.map((v, i) => (
-              <div key={v.ten} data-hien style={{ ["--tre" as string]: i }}>
+              <div key={v.ten} data-hien="to" style={{ ["--tre" as string]: i }}>
                 <div className="the-son-mai flex h-full flex-col gap-[14px] rounded-[20px] border border-[rgba(233,173,73,0.5)] px-[28px] py-[32px]" style={{ background: NEN_SON_MAI }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={v.icon} alt="" width={44} height={44} className="icon-son-mai size-[44px]" />
@@ -279,7 +281,7 @@ export default function GioiThieu() {
           <div className="grid w-full gap-[32px] md:grid-cols-3 md:gap-[24px]">
             {CON_SO.map((c, i) => (
               <div key={c.don} className="con-so-gt flex flex-col items-center gap-[6px] text-center" data-hien style={{ ["--tre" as string]: i }}>
-                <span className="so font-serif text-[60px] font-bold leading-[normal] text-vang">{c.so}</span>
+                <span data-dem={c.so} className="so font-serif text-[60px] font-bold leading-[normal] text-vang">{c.so}</span>
                 <span className="text-[16px] font-semibold leading-[normal] text-nhat">{c.don}</span>
                 <span className="max-w-[300px] text-[14.5px] leading-[1.6] text-[rgba(247,242,232,0.8)]">{c.moTa}</span>
               </div>
@@ -314,7 +316,6 @@ export default function GioiThieu() {
                   {t.tat}
                 </span>
                 <span className="ten-the font-serif text-[16px] font-bold leading-[normal] text-nhat">{t.ten}</span>
-                <span className="text-[13px] leading-[normal] text-[rgba(247,242,232,0.65)]">[Vai trò trong dự án]</span>
               </div>
             ))}
           </div>

@@ -22,7 +22,7 @@ function Vach() {
 
 function Logo() {
   return (
-    <span className="logo-footer relative block size-[110px] shrink-0 rounded-full sm:size-[150px] lg:size-[170px]">
+    <span className="logo-footer relative block size-[110px] shrink-0 rounded-full sm:size-[150px]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/sanh/vong-logo.png" alt="" className="absolute inset-0 size-full" />
       <span className="absolute left-[12.57%] top-[18.45%] h-[66.86%] w-[71.75%] overflow-hidden">
@@ -36,16 +36,16 @@ function Logo() {
 export default function Footer() {
   return (
     <footer className="relative mt-[8px] overflow-hidden border-t-[3px] border-[#f0e7d8] bg-[#7e292c]">
-      <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-10 px-4 pb-[18px] pt-[36px] lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:pt-[44px]">
+      <div className="mx-auto flex max-w-[1360px] flex-col items-center gap-10 px-4 pb-[18px] pt-[36px] lg:grid lg:grid-cols-[minmax(0,1fr)_17px_auto_17px_minmax(0,1fr)] lg:items-center lg:gap-x-8 lg:pt-[44px]">
         {/* Thương hiệu */}
-        <div className="flex flex-col items-center gap-5" data-hien>
+        <div className="flex flex-col items-center gap-5 lg:justify-self-end" data-hien>
           <Link href="/" aria-label="Về Sảnh chính" className="flex items-center gap-5">
             <Logo />
             <span className="h-[90px] w-[2px] bg-[#e8c66d] sm:h-[120px]" aria-hidden />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/chung/chu-thuong-hieu.png" alt="Thanh Âm Hồn Việt" width={197} height={115} className="h-[72px] w-auto sm:h-[96px] lg:h-[115px]" />
+            <img src="/chung/chu-thuong-hieu.png" alt="Thanh Âm Hồn Việt" width={197} height={115} className="h-[72px] w-auto sm:h-[100px]" />
           </Link>
-          <p className="flex items-center gap-3 whitespace-nowrap font-thu-phap text-[20px] font-bold leading-none text-[#f0e7d8] sm:text-[24px]">
+          <p className="flex items-center gap-3 whitespace-nowrap font-thu-phap text-[20px] font-bold leading-none text-[#f0e7d8] sm:text-[24px] lg:text-[21px]">
             <span className="h-px w-5 bg-[#f0e7d8]" aria-hidden />
             “Từ sân khấu truyền thống đến không gian số”
             <span className="h-px w-5 bg-[#f0e7d8]" aria-hidden />
@@ -63,10 +63,10 @@ export default function Footer() {
             aria-hidden
             className="trong-dong-xoay pointer-events-none absolute left-1/2 top-1/2 size-[326px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-[0.16]"
           />
-          <div className="relative flex w-[min(460px,90vw)] items-end justify-center gap-2">
+          <div className="relative flex w-[min(400px,90vw)] items-end justify-center gap-2">
             <span className="mb-[4px] h-[2px] flex-1" style={{ background: DUONG_VANG }} aria-hidden />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/chung/quat-tren.png" alt="" aria-hidden width={84} height={42} className="quat h-[42px] w-[84px]" />
+            <img src="/chung/quat-duoi.png" alt="" aria-hidden width={84} height={42} className="quat h-[42px] w-[84px]" />
             <span className="mb-[4px] h-[2px] flex-1" style={{ background: DUONG_VANG }} aria-hidden />
           </div>
           <p className="relative mt-[22px] bg-gradient-to-b from-[#ffe08a] to-[#e9ad49] bg-clip-text text-[22px] font-bold leading-[normal] text-transparent">
@@ -90,21 +90,21 @@ export default function Footer() {
         <Vach />
 
         {/* Liên kết */}
-        <div className="flex items-center gap-8" data-hien style={{ ["--tre" as string]: 2 }}>
+        <div className="flex items-center gap-8 lg:justify-self-start" data-hien style={{ ["--tre" as string]: 2 }}>
           {FACEBOOK_URL ? (
-            <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="Facebook của dự án" className="icon-sang rounded-full">
+            <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="Facebook của dự án" className="icon-sang block size-[66px] shrink-0 rounded-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/chung/facebook.png" alt="" width={64} height={64} className="size-[64px]" />
+              <img src="/chung/facebook.png" alt="" width={64} height={64} className="block size-[64px] min-w-[64px] max-w-none" />
             </a>
           ) : (
-            <span title="Facebook – sắp có" className="icon-sang rounded-full">
+            <span title="Facebook – sắp có" className="icon-sang block size-[66px] shrink-0 rounded-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/chung/facebook.png" alt="Facebook (sắp có)" width={64} height={64} className="size-[64px]" />
+              <img src="/chung/facebook.png" alt="Facebook (sắp có)" width={64} height={64} className="block size-[64px] min-w-[64px] max-w-none" />
             </span>
           )}
-          <button type="button" aria-label="Ngôn ngữ" className="icon-sang rounded-full">
+          <button type="button" aria-label="Ngôn ngữ" className="icon-sang block size-[66px] shrink-0 rounded-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/chung/ngon-ngu.png" alt="" width={66} height={66} className="size-[66px]" />
+            <img src="/chung/ngon-ngu.png" alt="" width={66} height={66} className="block size-[66px] min-w-[66px] max-w-none" />
           </button>
         </div>
       </div>

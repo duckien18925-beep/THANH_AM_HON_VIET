@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BuiVang from "@/components/BuiVang";
 import TieuDeMuc from "@/components/TieuDeMuc";
 
 /* Trang SẢNH – dựng theo Figma (khung 3061:6551, rộng 1440).
@@ -99,7 +100,7 @@ const CHU_DE_AM_THANH = [
 /* Sảnh/Thẻ ảnh chú thích */
 function TheAnh({ href, ten, moTa, anh, tre = 0 }: { href: string; ten: string; moTa: string; anh: Anh; tre?: number }) {
   return (
-    <div data-hien style={{ ["--tre" as string]: tre }}>
+    <div data-hien="man" style={{ ["--tre" as string]: tre }}>
     <Link href={href} className="the-anh group flex flex-col gap-[8px]">
       <span className="khung-anh relative block aspect-[302/380] w-full overflow-hidden rounded-[12px] border-[1.5px] border-[rgba(232,198,109,0.7)]">
         <AnhCat {...anh} alt={ten} />
@@ -123,10 +124,12 @@ export default function Sanh() {
           <img
             src="/sanh/hero-anh.png"
             alt="Một cảnh diễn Chèo trên sân khấu"
-            className="anh-hero absolute inset-0 size-full max-w-none object-cover"
+            data-thi-sai="0.12"
+            className="anh-hero absolute inset-x-0 -top-[8%] h-[116%] w-full max-w-none object-cover"
           />
         </div>
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[553px] rounded-b-[20px] bg-[rgba(72,8,4,0.7)] lg:h-[722.5px]" />
+        <BuiVang className="h-[553px] lg:h-[722.5px]" />
 
         {/* Vòng logo + mặt hề */}
         <div className="vao-logo vong-sang absolute left-1/2 top-[40px] size-[130px] -translate-x-1/2 lg:top-[68.6px] lg:h-[190.53px] lg:w-[194.47px] lg:translate-x-[calc(-50%+1px)]">
@@ -181,7 +184,7 @@ export default function Sanh() {
         </div>
 
         <div className="khung mt-[24px] flex flex-col gap-[32px] lg:mt-[16px] lg:flex-row lg:gap-[58px] lg:pl-[6px]">
-          <div data-hien className="anh-gioi-thieu khung-anh relative aspect-[620/489] w-full shrink-0 overflow-hidden rounded-[16px] border-2 border-[rgba(239,199,103,0.7)] shadow-[0px_20px_40px_rgba(26,0,0,0.45)] lg:h-[489px] lg:w-[620px]">
+          <div data-hien="man" className="anh-gioi-thieu khung-anh relative aspect-[620/489] w-full shrink-0 overflow-hidden rounded-[16px] border-2 border-[rgba(239,199,103,0.7)] shadow-[0px_20px_40px_rgba(26,0,0,0.45)] lg:h-[489px] lg:w-[620px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/sanh/anh-san-khau.png" alt="Nghệ nhân Chèo trong vai diễn, khăn đỏ, vác đòn gánh" className="absolute inset-0 size-full object-cover" />
           </div>
@@ -201,7 +204,7 @@ export default function Sanh() {
                 ["4", "Vở chèo tiêu biểu"],
               ].map(([so, nhan]) => (
                 <div key={nhan} className="con-so flex flex-col gap-[2px] border-l-2 border-[rgba(239,199,103,0.6)] pl-[16px]">
-                  <span className="font-serif text-[48px] font-bold leading-[normal] text-vang lg:text-[64px]">{so}</span>
+                  <span data-dem={so} className="font-serif text-[48px] font-bold leading-[normal] text-vang lg:text-[64px]">{so}</span>
                   <span className="text-[14px] leading-[normal] text-[rgba(240,231,216,0.85)]">{nhan}</span>
                 </div>
               ))}
@@ -224,14 +227,14 @@ export default function Sanh() {
       >
         {/* Hoạ tiết trống đồng hai bên (đã gồm độ mờ 20% của Figma) */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/sanh/trong-dong.png" alt="" aria-hidden className="pointer-events-none absolute right-0 top-[18.36px] h-[734.47px] w-[368px] max-w-none" />
+        <img src="/sanh/trong-dong.png" alt="" aria-hidden data-thi-sai="0.1" className="pointer-events-none absolute right-0 top-[18.36px] h-[734.47px] w-[368px] max-w-none" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/sanh/trong-dong.png" alt="" aria-hidden className="pointer-events-none absolute left-0 top-[18.36px] h-[734.47px] w-[368px] max-w-none rotate-180" />
+        <img src="/sanh/trong-dong.png" alt="" aria-hidden data-thi-sai="-0.1" className="pointer-events-none absolute left-0 top-[18.36px] h-[734.47px] w-[368px] max-w-none rotate-180" />
 
         <div className="khung relative">
           <TieuDeMuc dongNho="HÀNH TRÌNH NGHÌN NĂM" tieuDe="LỊCH SỬ HÌNH THÀNH" id="tieu-de-lich-su" />
           <ol className="relative mx-auto mt-[48px] grid max-w-[1278px] gap-[40px] sm:grid-cols-2 lg:mt-[64px] lg:flex lg:gap-[66px]">
-            <span className="absolute left-[135px] top-[31px] hidden h-[2px] w-[1010px] bg-[rgba(239,199,103,0.5)] lg:block" aria-hidden />
+            <span data-hien className="duong-noi absolute left-[135px] top-[31px] hidden h-[2px] w-[1010px] bg-[rgba(239,199,103,0.5)] lg:block" aria-hidden />
             {MOC.map((m, i) => (
               <li key={m.so} data-hien style={{ ["--tre" as string]: i }} className="relative lg:w-[270px] lg:shrink-0">
                 <Link href="/lich-su" className="moc flex flex-col items-center gap-[14px] text-center">
@@ -256,7 +259,7 @@ export default function Sanh() {
           <TieuDeMuc dongNho="BẢN SẮC DI SẢN" tieuDe="GIÁ TRỊ VĂN HOÁ" id="tieu-de-gia-tri" />
           <div className="mt-[40px] grid gap-[24px] sm:grid-cols-2 lg:mt-[56px] lg:grid-cols-4">
             {GIA_TRI.map((g, i) => (
-              <div key={g.so} data-hien style={{ ["--tre" as string]: i }}>
+              <div key={g.so} data-hien="to" style={{ ["--tre" as string]: i }}>
               <Link
                 href="/van-hoa"
                 className="the-gia-tri flex h-full flex-col gap-[14px] rounded-[16px] border border-[rgba(239,199,103,0.45)] bg-[rgba(90,9,4,0.7)] px-[28px] pb-[36px] pt-[32px]"
@@ -281,7 +284,7 @@ export default function Sanh() {
           </p>
           <div className="mt-[48px] grid w-full grid-cols-2 gap-[16px] sm:grid-cols-3 sm:gap-[24px] lg:grid-cols-5 lg:gap-[30px]">
             {NHAN_VAT.map((n, i) => (
-              <div key={n.ten} data-hien style={{ ["--tre" as string]: i }}>
+              <div key={n.ten} data-hien="to" style={{ ["--tre" as string]: i }}>
               <Link
                 href="/nhan-vat"
                 className="the-nhan-vat relative flex aspect-[232/380] flex-col justify-end gap-[6px] overflow-hidden rounded-[14px] border-[1.5px] border-[rgba(232,198,109,0.7)] px-[16px] pb-[22px] lg:px-[20px]"
@@ -338,14 +341,15 @@ export default function Sanh() {
       {/* ================= THANH ÂM CHÈO ================= */}
       <section className="relative overflow-hidden" aria-labelledby="tieu-de-thanh-am">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/sanh/thanh-am-cheo.png" alt="" aria-hidden className="anh-hero absolute inset-0 size-full object-cover" />
+        <img src="/sanh/thanh-am-cheo.png" alt="" aria-hidden data-thi-sai="0.1" className="anh-hero absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover" />
+        <BuiVang />
         <div
           className="absolute inset-0"
           aria-hidden
           style={{ background: "linear-gradient(90deg, rgba(43,4,2,0.96) 0%, rgba(43,4,2,0.85) 60%, rgba(43,4,2,0.45) 100%)" }}
         />
         <div className="relative mx-auto flex max-w-[1440px] flex-col gap-[48px] px-4 py-[80px] sm:px-8 lg:min-h-[570px] lg:flex-row lg:items-center lg:gap-[80px] lg:py-[104px] lg:pl-[115px] lg:pr-[120px]">
-          <div data-hien className="flex flex-col items-start gap-[22px] lg:w-[560px] lg:shrink-0">
+          <div data-hien="trai" className="flex flex-col items-start gap-[22px] lg:w-[560px] lg:shrink-0">
             <p className="text-[14px] font-semibold leading-[normal] tracking-[3.36px] text-vang">THANH ÂM CHÈO</p>
             <h2 id="tieu-de-thanh-am" className="font-serif text-[44px] font-bold leading-[normal] text-[#f0e7d8] lg:text-[64px]">
               Lắng nghe
@@ -366,7 +370,7 @@ export default function Sanh() {
             {CHU_DE_AM_THANH.map((c, i) => (
               <Link
                 key={c.ten}
-                data-hien
+                data-hien="phai"
                 style={{ ["--tre" as string]: i + 1 }}
                 href="/am-thanh"
                 className="the-am-thanh flex items-center gap-[18px] rounded-[14px] border border-[rgba(239,199,103,0.5)] bg-[rgba(43,4,2,0.55)] px-[24px] py-[18px]"

@@ -17,7 +17,7 @@ export default function TieuDeMuc({
       )}
       <h2
         id={id}
-        className={`text-balance font-serif font-bold text-[#ffe3b4] ${
+        className={`chu-anh-kim text-balance font-serif font-bold ${
           co === 64 ? "text-[40px] leading-[1.2] sm:text-[52px] lg:text-[64px] lg:leading-[normal]" : "text-[34px] leading-[1.2] sm:text-[42px] lg:text-[48px]"
         }`}
       >

@@ -145,8 +145,59 @@ export default function Menu() {
     };
   }, []);
 
+  /* Tự ẩn / hiện:
+     - lướt xuống: thu thanh lên; lướt lên hoặc đưa chuột lên sát mép trên: thanh hiện lại;
+     - thanh đang hiện mà không ai dùng tới thì sau 5 giây tự thu lên (khi đã lướt khỏi đầu trang). */
+  const [an, setAn] = useState(false);
+  const moRef = useRef(false);
+  moRef.current = Boolean(mo) || moDiDong;
+  const tayRef = useRef(false); // chuột đang ở trên thanh
+  useEffect(() => {
+    let truoc = window.scrollY;
+    let hen: number | undefined;
+    const henAn = () => {
+      window.clearTimeout(hen);
+      hen = window.setTimeout(() => {
+        if (tayRef.current || moRef.current) henAn();
+        else if (window.scrollY > 140) setAn(true);
+      }, 5000);
+    };
+    const hienRa = () => {
+      setAn(false);
+      henAn();
+    };
+    const cuon = () => {
+      const y = window.scrollY;
+      if (y < 140) hienRa();
+      else if (y < truoc - 4) hienRa();
+      else if (y > truoc + 6 && !tayRef.current && !moRef.current) setAn(true);
+      truoc = y;
+    };
+    const chuot = (e: MouseEvent) => {
+      if (e.clientY < 90) hienRa();
+    };
+    window.addEventListener("scroll", cuon, { passive: true });
+    window.addEventListener("mousemove", chuot, { passive: true });
+    henAn();
+    return () => {
+      window.removeEventListener("scroll", cuon);
+      window.removeEventListener("mousemove", chuot);
+      window.clearTimeout(hen);
+    };
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 h-[72px] xl:h-[calc(117px*var(--ti-le))]">
+    <header
+      className={`thanh-dieu-huong sticky top-0 z-50 h-[72px] xl:h-[calc(117px*var(--ti-le))] ${an ? "da-an" : ""}`}
+      onMouseEnter={() => {
+        tayRef.current = true;
+        setAn(false);
+      }}
+      onMouseLeave={() => {
+        tayRef.current = false;
+      }}
+      onFocusCapture={() => setAn(false)}
+    >
       {/* ===== Máy tính: khung Figma 1440 × 117, trải tràn hết bề ngang màn hình ===== */}
       <div className="hidden h-full overflow-x-clip xl:block">
         <div

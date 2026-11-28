@@ -98,28 +98,96 @@ body {
 /* ================= HIỆU ỨNG =================
    Rê chuột: 200–250ms, nhẹ. Hiện dần khi lướt: 700ms, trễ 90ms mỗi bậc. */
 
-/* ---- Hiện dần khi lướt tới ---- */
+/* ---- Hiện dần khi lướt tới ----
+   --mo: thời gian chờ màn chiếu cuộn lên (chỉ lần mở trang đầu tiên). */
 .co-hieu-ung [data-hien] {
   opacity: 0;
-  translate: 0 32px;
+  translate: 0 36px;
   transition:
-    opacity 700ms var(--ease-vao) calc(var(--tre, 0) * 90ms),
-    translate 700ms var(--ease-vao) calc(var(--tre, 0) * 90ms),
+    opacity 800ms var(--ease-vao) calc(var(--mo, 0s) + var(--tre, 0) * 90ms),
+    translate 800ms var(--ease-vao) calc(var(--mo, 0s) + var(--tre, 0) * 90ms),
+    scale 800ms var(--ease-vao) calc(var(--mo, 0s) + var(--tre, 0) * 90ms),
+    clip-path 1000ms var(--ease-chuan) calc(var(--mo, 0s) + var(--tre, 0) * 110ms),
+    filter 800ms var(--ease-vao) calc(var(--mo, 0s) + var(--tre, 0) * 90ms),
     transform 220ms var(--ease-chuan),
     box-shadow 250ms var(--ease-chuan),
     border-color 220ms var(--ease-chuan),
     background-color 250ms var(--ease-chuan);
 }
+.co-hieu-ung [data-hien="trai"] {
+  translate: -56px 0;
+}
+.co-hieu-ung [data-hien="phai"] {
+  translate: 56px 0;
+}
+.co-hieu-ung [data-hien="to"] {
+  translate: 0 24px;
+  scale: 0.9;
+  filter: blur(6px);
+}
+/* màn vén: ảnh lộ dần từ trên xuống, ảnh bên trong thu nhỏ về đúng cỡ */
+.co-hieu-ung [data-hien="man"] {
+  translate: 0 16px;
+  clip-path: inset(0 0 100% 0 round 16px);
+}
+.co-hieu-ung [data-hien="man"] .khung-anh img {
+  scale: 1.18;
+  transition: scale 1400ms var(--ease-chuan) calc(var(--mo, 0s) + var(--tre, 0) * 110ms);
+}
 .co-hieu-ung [data-hien].da-hien {
   opacity: 1;
   translate: 0 0;
+  scale: 1;
+  filter: none;
+  clip-path: inset(0 0 0 0 round 0);
+}
+.co-hieu-ung [data-hien="man"].khung-anh img {
+  scale: 1.18;
+  transition: scale 1400ms var(--ease-chuan) var(--mo, 0s);
+}
+.co-hieu-ung [data-hien].da-hien .khung-anh img,
+.co-hieu-ung [data-hien].da-hien.khung-anh img {
+  scale: 1;
 }
 /* hoa văn dưới tiêu đề mở rộng ra khi hiện */
 .co-hieu-ung [data-hien] .hoa-van {
-  scale: 0.35 1;
-  transition: scale 900ms var(--ease-vao) 250ms;
+  scale: 0.3 1;
+  opacity: 0;
+  transition:
+    scale 1000ms var(--ease-vao) calc(var(--mo, 0s) + 250ms),
+    opacity 600ms var(--ease-chuan) calc(var(--mo, 0s) + 250ms);
 }
 .co-hieu-ung [data-hien].da-hien .hoa-van {
+  scale: 1 1;
+  opacity: 1;
+}
+/* tiêu đề: vệt sáng vàng lướt qua chữ một lần khi hiện */
+.chu-anh-kim {
+  background-image: linear-gradient(100deg, #ffe3b4 0%, #ffe3b4 42%, #fffaf0 50%, #ffe3b4 58%, #ffe3b4 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.da-hien .chu-anh-kim {
+  animation: vet-sang 1.8s var(--ease-chuan) calc(var(--mo, 0s) + 500ms) both;
+}
+@keyframes vet-sang {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+/* đường nối dòng thời gian tự kẻ ra */
+.co-hieu-ung .duong-noi {
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 1600ms var(--ease-chuan) calc(var(--mo, 0s) + 200ms);
+}
+.co-hieu-ung .duong-noi.da-hien {
   scale: 1 1;
 }
 
@@ -185,19 +253,19 @@ body {
   }
 }
 .vao-tu-tren {
-  animation: tu-tren 700ms var(--ease-vao) both;
+  animation: tu-tren 800ms var(--ease-vao) calc(var(--mo, 0s) - 250ms) both;
 }
 .vao-mo {
-  animation: hien-mo 1000ms var(--ease-chuan) both;
+  animation: hien-mo 1000ms var(--ease-chuan) var(--mo, 0s) both;
 }
 .vao-logo {
   animation:
-    hien-to 900ms var(--ease-vao) 150ms both,
-    toa-sang 4.5s ease-in-out 1.2s infinite;
+    hien-to 1000ms var(--ease-vao) calc(var(--mo, 0s) + 150ms) both,
+    toa-sang 4.5s ease-in-out calc(var(--mo, 0s) + 1.3s) infinite;
 }
 .vao-len {
   animation: hien-len 900ms var(--ease-vao) both;
-  animation-delay: calc(var(--tre, 0) * 140ms + 250ms);
+  animation-delay: calc(var(--mo, 0s) + var(--tre, 0) * 140ms + 250ms);
 }
 .anh-hero {
   animation: keo-cham 22s ease-in-out infinite alternate;
@@ -452,6 +520,222 @@ body {
   border-color: rgba(233, 173, 73, 0.7);
 }
 
+/* ---- Màn chiếu mở đầu ---- */
+.man-chieu {
+  display: none;
+}
+.co-man-chieu .man-chieu {
+  display: block;
+  cursor: pointer;
+}
+.co-man-chieu body {
+  overflow: hidden;
+}
+.mat-coi {
+  background-color: #e8cf98;
+  background-image:
+    linear-gradient(90deg, rgba(122, 78, 28, 0.22) 0 1px, transparent 1px),
+    repeating-linear-gradient(0deg, rgba(255, 248, 220, 0.35) 0 2px, rgba(176, 124, 52, 0.18) 2px 4px, transparent 4px 7px),
+    radial-gradient(120% 90% at 50% 45%, rgba(255, 244, 210, 0.55) 0%, rgba(214, 170, 96, 0.25) 60%, rgba(140, 90, 30, 0.35) 100%);
+  background-size: 7px 100%, 100% 7px, 100% 100%;
+}
+/* dải hoa văn đỏ trên chiếu hoa: hai viền đỏ kẹp một hàng hình thoi vàng */
+.dai-chieu {
+  height: 46px;
+  background:
+    linear-gradient(#a7120a, #a7120a) top / 100% 7px no-repeat,
+    linear-gradient(#a7120a, #a7120a) bottom / 100% 7px no-repeat,
+    linear-gradient(45deg, transparent 38%, #c9861f 38% 62%, transparent 62%) 0 50% / 32px 32px repeat-x,
+    linear-gradient(-45deg, transparent 38%, #c9861f 38% 62%, transparent 62%) 0 50% / 32px 32px repeat-x,
+    linear-gradient(#8c1007, #8c1007) center / 100% 32px no-repeat;
+  box-shadow: 0 1px 0 rgba(255, 240, 200, 0.4);
+}
+.mep-chieu {
+  width: 14px;
+  background: repeating-linear-gradient(0deg, #7a0d07 0 6px, #a7120a 6px 12px);
+  box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.25);
+}
+.chieu-mat {
+  clip-path: inset(0 0 0 0);
+  animation: cuon-mat 1500ms cubic-bezier(0.65, 0, 0.35, 1) 1100ms forwards;
+}
+.noi-dung-chieu {
+  animation: chieu-chu 450ms var(--ease-chuan) 950ms forwards;
+}
+.noi-dung-chieu > * {
+  animation: hien-len 600ms var(--ease-vao) both;
+}
+.noi-dung-chieu > :nth-child(2) {
+  animation-delay: 120ms;
+}
+.noi-dung-chieu > :nth-child(3) {
+  animation-delay: 240ms;
+}
+/* ống chiếu cuộn: chạy từ mép dưới lên mép trên, to dần như chiếu cuộn lại */
+.ong-cuon {
+  background:
+    linear-gradient(180deg, rgba(60, 30, 5, 0.55) 0%, rgba(255, 244, 210, 0.5) 30%, rgba(120, 70, 20, 0.15) 55%, rgba(50, 25, 5, 0.7) 100%),
+    linear-gradient(90deg, rgba(122, 78, 28, 0.25) 0 1px, transparent 1px) 0 0 / 7px 100%,
+    #d9b878;
+  border-radius: 32px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  translate: 0 64px;
+  animation: cuon-ong 1500ms cubic-bezier(0.65, 0, 0.35, 1) 1100ms forwards;
+}
+.bo-qua .chieu-mat,
+.bo-qua .ong-cuon {
+  animation-duration: 500ms;
+  animation-delay: 0ms;
+}
+@keyframes cuon-mat {
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes cuon-ong {
+  0% {
+    translate: 0 0;
+    scale: 1 0.6;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 calc(-100vh - 20px);
+    scale: 1 1.5;
+    opacity: 0;
+  }
+}
+@keyframes chieu-chu {
+  to {
+    opacity: 0;
+    translate: 0 -24px;
+  }
+}
+
+/* ---- Thanh điều hướng tự ẩn ---- */
+.thanh-dieu-huong {
+  transition: translate 500ms var(--ease-chuan);
+}
+.thanh-dieu-huong.da-an {
+  translate: 0 calc(-100% - 12px);
+}
+
+/* ---- Vầng sáng vàng đi theo con trỏ ---- */
+.the-gia-tri,
+.the-son-mai,
+.the-giay,
+.the-am-thanh,
+.the-nhan-vat,
+.the-moc,
+.chang,
+.den-roi {
+  position: relative;
+  isolation: isolate;
+}
+.the-gia-tri::after,
+.the-son-mai::after,
+.the-giay::after,
+.the-am-thanh::after,
+.the-nhan-vat::after,
+.the-moc::after,
+.chang::after,
+.den-roi::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-chuan);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 224, 140, 0.2), transparent 65%);
+  z-index: 2;
+}
+.the-giay::after {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(233, 173, 73, 0.28), transparent 65%);
+}
+.the-gia-tri:hover::after,
+.the-son-mai:hover::after,
+.the-giay:hover::after,
+.the-am-thanh:hover::after,
+.the-nhan-vat:hover::after,
+.moc:hover .the-moc::after,
+.chang:hover::after,
+.den-roi:hover::after {
+  opacity: 1;
+}
+
+/* ---- Vệt sáng lướt qua nút khi rê chuột ---- */
+.nut-vien,
+.nut-vang,
+.nut-vang-dac,
+.nut-dat-vang {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.nut-vien::before,
+.nut-vang::before,
+.nut-vang-dac::before,
+.nut-dat-vang::before {
+  content: "";
+  position: absolute;
+  inset: -2px auto -2px -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 250, 225, 0.55) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  translate: 0 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.nut-vien:hover::before,
+.nut-vang:hover::before,
+.nut-vang-dac:hover::before,
+.nut-dat-vang:hover::before {
+  translate: 380% 0;
+  transition: translate 800ms var(--ease-chuan);
+}
+
+/* ---- Bụi vàng bay ---- */
+.bui-vang span {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff3c4 0%, #efc767 45%, rgba(239, 199, 103, 0) 70%);
+  opacity: 0;
+  animation-name: bui-bay;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes bui-bay {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  60% {
+    opacity: 0.55;
+    translate: 18px -55vh;
+  }
+  100% {
+    opacity: 0;
+    translate: -10px -95vh;
+  }
+}
+
+/* ---- Thẻ nhân vật nghiêng nhẹ theo chuột (3D) ---- */
+.the-nhan-vat .ten-the {
+  transition:
+    color 220ms var(--ease-chuan),
+    letter-spacing 300ms var(--ease-chuan);
+}
+.the-nhan-vat:hover .ten-the {
+  letter-spacing: 0.04em;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid #efc767;
@@ -470,7 +754,11 @@ button:focus-visible {
   }
   .anh-hero,
   .trong-dong-xoay,
-  .vao-logo {
+  .vao-logo,
+  .bui-vang span {
     animation: none !important;
+  }
+  .bui-vang {
+    display: none;
   }
 }
