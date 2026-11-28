@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Gwendolyn, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import Footer from "@/components/Footer";
+import Menu from "@/components/Menu";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -14,6 +16,7 @@ const beVietnam = Be_Vietnam_Pro({
   variable: "--font-be-vietnam",
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -41,7 +44,9 @@ export default function RootLayout({
   return (
     <html lang="vi">
       <body className={`${playfair.variable} ${beVietnam.variable} ${gwendolyn.variable} antialiased`}>
+        <Menu />
         {children}
+        <Footer />
       </body>
     </html>
   );

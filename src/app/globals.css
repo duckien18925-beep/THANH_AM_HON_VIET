@@ -44,6 +44,113 @@ body {
   font-family: var(--font-be-vietnam), system-ui, sans-serif;
 }
 
+:root {
+  --ti-le: 1;
+}
+
+/* Khung nội dung 1280px (lề 80px ở màn 1440) */
+.khung {
+  width: min(1280px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+/* Thanh menu 1440px, thu nhỏ theo --ti-le ở màn 1280–1440 */
+.thanh-menu {
+  transform: translateX(-50%) scale(var(--ti-le));
+  transform-origin: top center;
+}
+
+.bang-so {
+  animation: so-xuong 220ms var(--ease-vao) both;
+}
+@keyframes so-xuong {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.the-so:hover {
+  border-color: rgba(239, 199, 103, 0.7) !important;
+  background: rgba(239, 199, 103, 0.1) !important;
+}
+
+/* Chữ đất vàng (tiêu đề hero) */
+.chu-dat-vang {
+  background-image: linear-gradient(107.28deg, #b78c41 3.03%, #fff0a7 49.99%, #e9ad49 103.02%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Chữ phủ ảnh vàng (câu dẫn hero) */
+.chu-vang-hoa {
+  background-image: url("/sanh/chu-vang.png");
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hiệu ứng di chuột: nhẹ, 200ms, không giật */
+.nut-vien,
+.nut-vang,
+.nut-vang-dac,
+.the-gia-tri,
+.the-am-thanh,
+.the-nhan-vat,
+.moc .dau-moc,
+.nut-tron {
+  transition:
+    background-color 200ms var(--ease-chuan),
+    border-color 200ms var(--ease-chuan),
+    color 200ms var(--ease-chuan),
+    transform 200ms var(--ease-chuan),
+    box-shadow 200ms var(--ease-chuan);
+}
+.nut-vien:hover {
+  background-color: rgba(239, 199, 103, 0.12);
+  border-color: #efc767;
+}
+.nut-vang:hover {
+  background-color: rgba(239, 199, 103, 0.12);
+}
+.nut-vang-dac:hover {
+  background-color: #f4d895;
+}
+.the-gia-tri:hover,
+.the-am-thanh:hover {
+  border-color: rgba(239, 199, 103, 0.85);
+  transform: translateY(-3px);
+}
+.the-nhan-vat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(26, 0, 0, 0.45);
+}
+.khung-anh img {
+  transition: transform 400ms var(--ease-chuan);
+}
+.the-nhan-vat:hover .khung-anh img,
+.the-anh:hover .khung-anh img {
+  transform: scale(1.04);
+}
+.moc:hover .dau-moc {
+  background-color: #efc767;
+  color: #780d07;
+}
+.nut-tron:hover {
+  box-shadow: 0 0 0 3px rgba(239, 199, 103, 0.35);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #efc767;
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
