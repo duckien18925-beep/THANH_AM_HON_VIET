@@ -1389,6 +1389,216 @@ body {
   animation: nhich 1.6s ease-in-out infinite;
 }
 
+/* ---- Trang Tác phẩm ---- */
+/* rèm nhung: khi cửa hiện lên thì hai cánh kéo sang hai bên */
+.rem {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  pointer-events: none;
+  scale: 0 1;
+  background:
+    linear-gradient(180deg, rgba(43, 4, 2, 0.55) 0%, rgba(43, 4, 2, 0) 18%, rgba(43, 4, 2, 0) 70%, rgba(43, 4, 2, 0.6) 100%),
+    repeating-linear-gradient(90deg, #5a0904 0, #a7120a 16px, #c5221a 24px, #8a0f09 36px, #5a0904 46px);
+}
+.rem-trai {
+  left: 0;
+  transform-origin: left;
+  border-right: 2px solid rgba(239, 199, 103, 0.8);
+}
+.rem-phai {
+  right: 0;
+  transform-origin: right;
+  border-left: 2px solid rgba(239, 199, 103, 0.8);
+}
+.co-hieu-ung [data-hien="cua"] {
+  opacity: 1;
+  translate: 0 0;
+}
+.co-hieu-ung [data-hien="cua"] .rem {
+  scale: 1 1;
+  transition: scale 1500ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--mo, 0s) + 250ms + var(--tre, 0) * 180ms);
+}
+.co-hieu-ung [data-hien="cua"].da-hien .rem {
+  scale: 0 1;
+}
+.rem-doi .rem {
+  animation: keo-rem 1200ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes keo-rem {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 0 1;
+  }
+}
+/* cửa vở: rê vào một cửa thì cửa đó sáng đèn, ba cửa còn lại dịu xuống */
+.o-cua {
+  overflow: hidden;
+}
+.cua-vo {
+  cursor: pointer;
+  transition: filter 450ms var(--ease-chuan);
+}
+.bon-cua:has(.cua-vo:hover) .cua-vo:not(:hover) {
+  filter: brightness(0.6) saturate(0.8);
+}
+.anh-cua {
+  transition: transform 900ms var(--ease-chuan);
+}
+.cua-vo:hover .anh-cua {
+  transform: scale(1.07);
+}
+.den-san-khau {
+  opacity: 0;
+  background: radial-gradient(60% 55% at 50% 28%, rgba(255, 224, 140, 0.32) 0%, rgba(255, 224, 140, 0) 70%);
+  transition: opacity 450ms var(--ease-chuan);
+}
+.cua-vo:hover .den-san-khau {
+  opacity: 1;
+}
+.vien-cua {
+  border-left: 1.5px solid rgba(233, 173, 73, 0.75);
+  transition: box-shadow 450ms var(--ease-chuan);
+}
+.o-cua:first-child .vien-cua {
+  border-left-color: transparent;
+}
+.cua-vo:hover .vien-cua {
+  box-shadow: inset 0 0 60px rgba(239, 199, 103, 0.35);
+}
+.cua-vo.dang-chon .vien-cua {
+  border: 3px solid #efc767;
+}
+.cua-vo:focus-visible {
+  outline-offset: -6px;
+}
+.ten-cua {
+  transition: color 250ms var(--ease-chuan);
+}
+.cua-vo:hover .ten-cua {
+  color: #efc767;
+}
+.mui-ten-cua {
+  transition: translate 250ms var(--ease-chuan);
+}
+.cua-vo:hover .mui-ten-cua {
+  translate: 8px 0;
+}
+.nhan-dang-xem {
+  animation: hien-to 500ms var(--ease-vao) both;
+}
+/* ảnh chồng lên nhau, đổi bằng cách mờ dần */
+.anh-doi {
+  opacity: 0;
+  scale: 1.08;
+  transition:
+    opacity 600ms var(--ease-chuan),
+    scale 1300ms var(--ease-vao);
+}
+.anh-doi.dang-hien {
+  opacity: 1;
+  scale: 1;
+}
+/* các ảnh đang ẩn phải giữ nguyên độ phóng, không bị quy tắc "hiện dần" ghi đè */
+.co-hieu-ung [data-hien].da-hien .khung-anh .anh-doi:not(.dang-hien) {
+  scale: 1.08;
+}
+.bia-vo {
+  transition: box-shadow 350ms var(--ease-chuan);
+}
+.bia-vo:hover {
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.5),
+    0 0 50px rgba(239, 199, 103, 0.4);
+}
+.doi-the {
+  animation: doi-chang 650ms var(--ease-vao) calc(var(--tre, 0) * 90ms) both;
+}
+.the-vai,
+.the-nhac-cu {
+  border-color: rgba(233, 173, 73, 0.45);
+  transition:
+    border-color 220ms var(--ease-chuan),
+    box-shadow 300ms var(--ease-chuan),
+    transform 300ms var(--ease-chuan);
+}
+.the-vai {
+  cursor: pointer;
+}
+.the-vai.dang-chon {
+  border-color: #efc767;
+}
+.the-vai:hover,
+.the-nhac-cu:hover {
+  transform: translateY(-6px);
+  border-color: #efc767;
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.35),
+    0 0 46px rgba(239, 199, 103, 0.35),
+    0 20px 40px rgba(0, 0, 0, 0.4);
+}
+.the-vai:hover .khung-anh > img,
+.the-nhac-cu:hover .khung-anh img {
+  transform: scale(1.06);
+}
+.the-vai:hover .ten-the {
+  color: #efc767;
+}
+.mui-xuong {
+  transition: rotate 250ms var(--ease-chuan);
+}
+.the-vai.dang-chon .mui-xuong {
+  animation: nhun-xuong 1.5s ease-in-out infinite;
+}
+@keyframes nhun-xuong {
+  50% {
+    translate: 0 3px;
+  }
+}
+.bang-vai {
+  box-shadow: 0 0 46px rgba(239, 199, 103, 0.12);
+}
+.dong-vai {
+  animation: doi-chang 550ms var(--ease-vao) calc(120ms + var(--tre, 0) * 70ms) both;
+}
+/* nhạc cụ: rê vào thì ảnh rung nhẹ như vừa được gảy, gõ */
+.the-nhac-cu:hover .khung-anh {
+  animation: rung-nhac 420ms ease-in-out;
+}
+@keyframes rung-nhac {
+  25% {
+    rotate: 0.6deg;
+  }
+  50% {
+    rotate: -0.5deg;
+  }
+  75% {
+    rotate: 0.3deg;
+  }
+}
+/* quạt ở thẻ trích đoạn xoè ra */
+.quat-trich {
+  transform-origin: 50% 100%;
+  transition: scale 400ms var(--ease-vao);
+  animation: xoe-quat 900ms var(--ease-vao) calc(300ms + var(--tre, 0) * 120ms) both;
+}
+.the-trich:hover .quat-trich {
+  scale: 1.3;
+}
+@keyframes xoe-quat {
+  from {
+    transform: scale(0.1, 0.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid #efc767;

@@ -334,7 +334,7 @@ export default function Sanh() {
           <TieuDeMuc dongNho="KHO TÍCH TRÒ" tieuDe="TÁC PHẨM TIÊU BIỂU" co={48} id="tieu-de-tac-pham" />
           <div className="mt-[48px] grid gap-[24px] sm:grid-cols-2 lg:grid-cols-4">
             {TAC_PHAM.map((t, i) => (
-              <TheAnh key={t.ten} href="/tac-pham" tre={i} {...t} />
+              <TheAnh key={t.ten} href={`/tac-pham#${["quan-am-thi-kinh", "kim-nham", "truong-vien", "luu-binh-duong-le"][i]}`} tre={i} {...t} />
             ))}
           </div>
         </div>
