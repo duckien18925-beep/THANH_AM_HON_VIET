@@ -969,6 +969,188 @@ body {
   filter: drop-shadow(0 0 12px rgba(239, 199, 103, 0.85));
 }
 
+/* ---- Trang Trang phục: tủ áo ---- */
+.ray-tu-ao,
+.ray-chip {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(239, 199, 103, 0.5) transparent;
+}
+.ray-tu-ao {
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+.ray-tu-ao:active {
+  cursor: grabbing;
+}
+/* thẻ treo trên móc: rê chuột thì đung đưa nhẹ quanh móc và toả sáng vàng */
+.the-tu-ao {
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.38);
+  transform-origin: 50% -30px;
+  transition: box-shadow 300ms var(--ease-chuan);
+}
+.the-tu-ao:hover {
+  animation: dung-dua 1.6s ease-in-out;
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.5),
+    0 0 18px rgba(239, 199, 103, 0.6);
+}
+@keyframes dung-dua {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 1.6deg;
+  }
+  60% {
+    rotate: -1.1deg;
+  }
+  85% {
+    rotate: 0.4deg;
+  }
+}
+.the-tu-ao .nut-xem {
+  transition:
+    background-color 250ms var(--ease-chuan),
+    color 250ms var(--ease-chuan);
+}
+.the-tu-ao:hover .nut-xem {
+  background-color: #efc767;
+  color: #780d07;
+}
+.the-tu-ao:hover .khung-anh img {
+  transform: scale(1.05);
+}
+
+.nut-keo {
+  z-index: 5;
+  cursor: pointer;
+  transition:
+    box-shadow 220ms var(--ease-chuan),
+    background-color 220ms var(--ease-chuan);
+}
+.nut-keo:hover {
+  background-color: #780d07;
+  box-shadow: 0 0 22px rgba(239, 199, 103, 0.55);
+}
+
+/* ---- Trang Trang phục: thẻ bài lật ---- */
+.the-bai-o {
+  perspective: 1400px;
+}
+.the-bai {
+  transform-style: preserve-3d;
+  transition:
+    transform 700ms var(--ease-chuan),
+    scale 250ms var(--ease-chuan);
+}
+.the-bai.da-lat {
+  transform: rotateY(180deg);
+}
+.the-bai:not(.da-lat):hover {
+  scale: 1.03;
+}
+/* mặt đang úp thì ẩn hẳn (đổi ở giữa lúc lật), để không bấm nhầm */
+.mat-truoc,
+.mat-sau {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: visibility 0s linear 350ms;
+}
+.mat-truoc {
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+}
+.mat-sau {
+  transform: rotateY(180deg);
+  visibility: hidden;
+}
+.da-lat .mat-sau {
+  visibility: visible;
+}
+.da-lat .mat-truoc {
+  visibility: hidden;
+}
+.lua-chon {
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-chuan),
+    border-color 200ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan);
+}
+.lua-chon:hover {
+  background-color: rgba(43, 4, 2, 0.8);
+  border-color: #efc767;
+  box-shadow: 0 0 18px rgba(239, 199, 103, 0.35);
+}
+.vong-va {
+  animation: nhip-va 3s ease-in-out infinite;
+}
+@keyframes nhip-va {
+  50% {
+    box-shadow: 0 0 0 12px rgba(167, 18, 10, 0.08);
+  }
+}
+
+/* ---- Trang chi tiết trang phục ---- */
+.chip-tp {
+  transition:
+    background-color 200ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan);
+}
+.chip-tp:hover {
+  box-shadow: 0 0 10px rgba(239, 199, 103, 0.5);
+}
+.chip-tp:not([aria-current]):hover {
+  background-color: rgba(239, 199, 103, 0.14);
+}
+.khung-vom {
+  transition: box-shadow 300ms var(--ease-chuan);
+}
+.khung-vom:hover {
+  box-shadow:
+    0 0 60px rgba(239, 199, 103, 0.45),
+    0 30px 60px rgba(0, 0, 0, 0.35);
+}
+.khung-vom:hover .khung-anh img {
+  transform: scale(1.04);
+}
+.cham-mau {
+  box-shadow:
+    0 0 0 3px rgba(90, 9, 4, 0.9),
+    0 0 0 4px rgba(239, 199, 103, 0.55);
+  transition:
+    scale 250ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan);
+}
+.o-mau:hover .cham-mau {
+  scale: 1.12;
+  box-shadow:
+    0 0 0 3px rgba(90, 9, 4, 0.9),
+    0 0 0 4px #efc767,
+    0 0 22px rgba(239, 199, 103, 0.6);
+}
+.anh-vi-du {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  transition:
+    rotate 350ms var(--ease-chuan),
+    scale 350ms var(--ease-chuan),
+    box-shadow 300ms var(--ease-chuan);
+}
+.nghieng-trai {
+  rotate: -2deg;
+}
+.nghieng-phai {
+  rotate: 2deg;
+}
+.anh-vi-du:hover {
+  rotate: 0deg;
+  scale: 1.03;
+  box-shadow:
+    0 0 46px rgba(239, 199, 103, 0.4),
+    0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid #efc767;
