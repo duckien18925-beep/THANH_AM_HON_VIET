@@ -1599,6 +1599,309 @@ body {
   }
 }
 
+/* ---- Trang Âm thanh ---- */
+/* thẻ gợi ý nghe: đĩa quay chậm, rê vào thì quay nhanh hơn */
+.the-nghe {
+  transition:
+    border-color 250ms var(--ease-chuan),
+    box-shadow 300ms var(--ease-chuan),
+    transform 300ms var(--ease-chuan);
+}
+.the-nghe:hover {
+  transform: translateY(-6px);
+  border-color: #efc767;
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.4),
+    0 0 50px rgba(239, 199, 103, 0.35),
+    0 22px 44px rgba(0, 0, 0, 0.45);
+}
+.the-nghe:hover .ten-the {
+  color: #efc767;
+}
+.dia-nhac {
+  animation: xoay 9s linear infinite;
+}
+.nut-phat {
+  animation: nhip-phat 2.4s ease-in-out infinite;
+}
+@keyframes nhip-phat {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 199, 103, 0.5);
+  }
+  60% {
+    box-shadow: 0 0 0 11px rgba(239, 199, 103, 0);
+  }
+}
+/* ba cửa không gian */
+.cua-am {
+  transition:
+    border-color 250ms var(--ease-chuan),
+    box-shadow 300ms var(--ease-chuan),
+    transform 300ms var(--ease-chuan);
+}
+.cua-am:hover {
+  transform: translateY(-6px);
+  border-color: #efc767;
+  box-shadow:
+    0 0 0 1px rgba(239, 199, 103, 0.4),
+    0 0 50px rgba(239, 199, 103, 0.4),
+    0 22px 44px rgba(0, 0, 0, 0.4);
+}
+.anh-cua-am {
+  transition: transform 800ms var(--ease-chuan);
+}
+.cua-am:hover .anh-cua-am {
+  transform: scale(1.06);
+}
+.lk-cua {
+  transition: translate 250ms var(--ease-chuan);
+}
+.cua-am:hover .lk-cua {
+  translate: 8px 0;
+}
+/* bảng nhịp trống */
+.kieu-nhip {
+  cursor: pointer;
+  border-color: rgba(233, 173, 73, 0.35);
+  background-color: rgba(43, 4, 2, 0.35);
+  transition:
+    border-color 250ms var(--ease-chuan),
+    background-color 250ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan),
+    translate 250ms var(--ease-chuan);
+}
+.kieu-nhip:hover {
+  border-color: #efc767;
+  translate: 6px 0;
+  box-shadow: 0 0 26px rgba(239, 199, 103, 0.28);
+}
+.kieu-nhip.dang-chon {
+  border-color: #efc767;
+  background-color: rgba(239, 199, 103, 0.14);
+}
+.hat-nhip {
+  opacity: 0.4;
+  transition:
+    opacity 250ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan);
+}
+.dang-chon .hat-nhip {
+  opacity: 1;
+  box-shadow: 0 0 12px 2px rgba(239, 199, 103, 0.6);
+}
+.bang-nhip {
+  transition: box-shadow 400ms var(--ease-chuan);
+}
+.bang-nhip.dang-go {
+  box-shadow: 0 0 60px rgba(239, 199, 103, 0.3);
+}
+.vach-nhip {
+  transform-origin: bottom;
+  transition:
+    height 500ms var(--ease-vao) calc(var(--tre, 0) * 25ms),
+    background-color 300ms var(--ease-chuan),
+    filter 200ms var(--ease-chuan);
+}
+.bang-nhip.dang-go .vach-nhip {
+  filter: brightness(0.7);
+}
+.bang-nhip.dang-go .vach-nhip.dang-go {
+  filter: brightness(1.15) drop-shadow(0 0 12px rgba(255, 240, 167, 0.9));
+  animation: nay-vach 220ms ease-out;
+}
+@keyframes nay-vach {
+  from {
+    transform: scaleY(1.14);
+  }
+  to {
+    transform: none;
+  }
+}
+.lien-ket-chu {
+  transition: text-shadow 250ms var(--ease-chuan);
+}
+.lien-ket-chu:hover {
+  text-shadow: 0 0 16px rgba(239, 199, 103, 0.8);
+}
+.nut-do {
+  transition:
+    background-color 250ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan);
+}
+.nut-do:hover {
+  background-color: #c5221a;
+  box-shadow: 0 0 26px rgba(233, 173, 73, 0.8);
+}
+/* trình nghe */
+.chip-loc,
+.tab-nc,
+.dong-bai {
+  cursor: pointer;
+  transition:
+    background-color 250ms var(--ease-chuan),
+    border-color 250ms var(--ease-chuan),
+    color 250ms var(--ease-chuan),
+    box-shadow 250ms var(--ease-chuan);
+}
+.chip-loc:hover,
+.tab-nc:hover {
+  border-color: #efc767;
+  box-shadow: 0 0 20px rgba(239, 199, 103, 0.4);
+}
+.tab-nc {
+  border-color: rgba(233, 173, 73, 0.4);
+}
+.tab-nc.dang-chon {
+  border-color: #efc767;
+  background-color: rgba(239, 199, 103, 0.16);
+}
+.nut-nc img {
+  transition: rotate 500ms var(--ease-chuan);
+}
+.nut-nc:hover img {
+  rotate: 14deg;
+}
+.dong-bai {
+  border-color: transparent;
+}
+.dong-bai:hover {
+  background-color: rgba(239, 199, 103, 0.08);
+  border-color: rgba(239, 199, 103, 0.4);
+}
+.dong-bai.dang-chon {
+  border-color: #efc767;
+  background-color: rgba(239, 199, 103, 0.14);
+}
+.bai-nghe {
+  box-shadow: 0 0 46px rgba(239, 199, 103, 0.1);
+  transition: box-shadow 500ms var(--ease-chuan);
+}
+.bai-nghe.dang-phat {
+  box-shadow: 0 0 70px rgba(239, 199, 103, 0.35);
+}
+.dia-nho {
+  background: repeating-radial-gradient(circle, #2b0402 0 3px, #3a0502 3px 5px);
+}
+.dia-nho::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  border-top: 2px solid rgba(239, 199, 103, 0.75);
+}
+.dang-phat .dia-nho {
+  animation: xoay 2.4s linear infinite;
+}
+/* sóng chỉ nhảy khi đang phát thật */
+.song-am span {
+  transform-origin: bottom;
+}
+.dang-phat .song-am span {
+  animation: song-am 700ms ease-in-out calc(var(--tre, 0) * -170ms) infinite alternate;
+}
+@keyframes song-am {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1.15);
+  }
+}
+.dong-loi {
+  animation: doi-chang 600ms var(--ease-vao) calc(150ms + var(--tre, 0) * 55ms) both;
+}
+.the-sac-thai {
+  transition:
+    border-color 250ms var(--ease-chuan),
+    box-shadow 300ms var(--ease-chuan),
+    transform 300ms var(--ease-chuan);
+}
+.the-sac-thai:hover {
+  transform: translateY(-6px);
+  border-color: var(--mau);
+  box-shadow:
+    0 0 44px color-mix(in srgb, var(--mau) 40%, transparent),
+    0 20px 40px rgba(0, 0, 0, 0.4);
+}
+/* sân khấu nhạc cụ */
+.den-chieu {
+  pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 224, 140, 0.22) 0%, rgba(255, 224, 140, 0) 70%);
+  animation: tho-den 5s ease-in-out infinite;
+}
+@keyframes tho-den {
+  50% {
+    opacity: 0.5;
+  }
+}
+.buoc-len {
+  animation: buoc-len 800ms var(--ease-vao) both;
+}
+@keyframes buoc-len {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.vom-nc {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 350ms var(--ease-chuan);
+}
+.vom-nc img {
+  transition: transform 700ms var(--ease-chuan);
+}
+.vom-nc:hover {
+  box-shadow:
+    0 0 60px rgba(239, 199, 103, 0.45),
+    0 30px 60px rgba(0, 0, 0, 0.45);
+}
+.vom-nc:hover img {
+  transform: scale(1.05);
+}
+.chieu-ke {
+  background-image: repeating-linear-gradient(90deg, rgba(90, 50, 10, 0.16) 0 1px, transparent 1px 9px);
+}
+.nc-ben {
+  cursor: pointer;
+  opacity: 0.55;
+  transition:
+    opacity 300ms var(--ease-chuan),
+    translate 300ms var(--ease-chuan);
+}
+.nc-ben:hover,
+.nc-ben:focus-visible {
+  opacity: 1;
+  translate: 0 -8px;
+}
+.nc-ben-anh {
+  transition: box-shadow 300ms var(--ease-chuan);
+  animation: truot-ben 650ms var(--ease-vao) both;
+}
+.nc-ben-anh.tu-phai {
+  --lech: 60px;
+}
+.nc-ben-anh.tu-trai {
+  --lech: -60px;
+}
+.nc-ben:hover .nc-ben-anh {
+  box-shadow: 0 0 40px rgba(239, 199, 103, 0.5);
+}
+@keyframes truot-ben {
+  from {
+    opacity: 0;
+    transform: translateX(var(--lech, 0));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid #efc767;

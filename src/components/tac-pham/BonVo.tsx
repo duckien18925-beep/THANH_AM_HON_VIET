@@ -236,7 +236,7 @@ export default function BonVo() {
             <div key={v.id} className={`grid gap-x-[20px] gap-y-[24px] sm:grid-cols-2 lg:gap-y-[36px] ${v.danNhac.nhacCu.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
               {v.danNhac.nhacCu.map((x, i) => (
                 <div key={x.ten} className="doi-the" style={{ ["--tre" as string]: i }}>
-                  <Link href="/am-thanh" className="the-nhac-cu den-roi flex h-full flex-col rounded-[14px] border border-[rgba(233,173,73,0.55)] bg-[rgba(43,4,2,0.45)]">
+                  <Link href={x.anh === "trong-com" ? "/am-thanh/dan-nhac" : `/am-thanh/dan-nhac#${x.anh}`} className="the-nhac-cu den-roi flex h-full flex-col rounded-[14px] border border-[rgba(233,173,73,0.55)] bg-[rgba(43,4,2,0.45)]">
                     <span className="khung-anh relative block h-[190px] w-full shrink-0 overflow-hidden rounded-t-[13px]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={`/tac-pham/${x.anh}.jpg`} alt={x.ten} loading="lazy" className="absolute inset-0 size-full object-cover" />

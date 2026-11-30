@@ -92,9 +92,9 @@ const TAC_PHAM: { ten: string; moTa: string; anh: Anh }[] = [
 ];
 
 const CHU_DE_AM_THANH = [
-  { ten: "Dàn nhạc Chèo cổ truyền", moTa: "Trống, đàn nguyệt, đàn nhị, sáo trúc…" },
-  { ten: "Kho tàng làn điệu", moTa: "Hàng trăm làn điệu mang nhiều sắc thái" },
-  { ten: "Tiết tấu & nhịp trống", moTa: "Ngôn ngữ nhịp phách của sân đình" },
+  { ten: "Dàn nhạc Chèo cổ truyền", moTa: "Trống, đàn nguyệt, đàn nhị, sáo trúc…", href: "/am-thanh/dan-nhac" },
+  { ten: "Kho tàng làn điệu", moTa: "Hàng trăm làn điệu mang nhiều sắc thái", href: "/am-thanh/lan-dieu" },
+  { ten: "Tiết tấu & nhịp trống", moTa: "Ngôn ngữ nhịp phách của sân đình", href: "/am-thanh#nhip-phach" },
 ];
 
 /* Sảnh/Thẻ ảnh chú thích */
@@ -215,7 +215,7 @@ export default function Sanh() {
               <NutVien href="/lich-su" muiTen>
                 Bắt đầu tham quan
               </NutVien>
-              <NutVien href="/am-thanh">Nghe thử làn điệu</NutVien>
+              <NutVien href="/am-thanh/lan-dieu">Nghe thử làn điệu</NutVien>
             </div>
           </div>
         </div>
@@ -374,7 +374,7 @@ export default function Sanh() {
                 key={c.ten}
                 data-hien="phai"
                 style={{ ["--tre" as string]: i + 1 }}
-                href="/am-thanh"
+                href={c.href}
                 className="the-am-thanh flex items-center gap-[18px] rounded-[14px] border border-[rgba(239,199,103,0.5)] bg-[rgba(43,4,2,0.55)] px-[24px] py-[18px]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
