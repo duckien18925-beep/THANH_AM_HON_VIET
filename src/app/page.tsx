@@ -288,7 +288,7 @@ export default function Sanh() {
             {NHAN_VAT.map((n, i) => (
               <div key={n.ten} data-hien="to" style={{ ["--tre" as string]: i }}>
               <Link
-                href="/nhan-vat"
+                href={`/nhan-vat#${["sinh", "dao", "lao", "he", "mu"][i]}`}
                 className="the-nhan-vat relative flex aspect-[232/380] flex-col justify-end gap-[6px] overflow-hidden rounded-[14px] border-[1.5px] border-[rgba(232,198,109,0.7)] px-[16px] pb-[22px] lg:px-[20px]"
               >
                 <span className="khung-anh absolute inset-0 overflow-hidden" aria-hidden>
